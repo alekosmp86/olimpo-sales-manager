@@ -75,12 +75,11 @@ export async function getClientRecentSales(
       productName: item.product.name,
       dimensionLabel: item.product.dimension.label,
       quantity: item.quantity,
-      unitPrice: item.unitPrice,
+      // Same fallback as the sales grid (serializeSale): items created before the
+      // unitPrice column existed have a null price and use the product's current price.
+      unitPrice: item.unitPrice ?? item.product.unitPrice,
     }));
-    const totalAmount = items.reduce(
-      (sum, item) => sum + item.quantity * (item.unitPrice ?? 0),
-      0
-    );
+    const totalAmount = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
     return { id: sale.id, date: sale.date.toISOString(), items, totalAmount };
   });
 }
