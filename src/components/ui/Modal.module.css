@@ -110,6 +110,8 @@
   .sheetBackdrop {
     align-items: flex-end;
     padding: 0;
+    /* 100vh includes the area behind the mobile browser bar; dvh tracks the visible viewport */
+    height: 100dvh;
   }
 
   .sheetModal {

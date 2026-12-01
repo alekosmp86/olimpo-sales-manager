@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import type { ClientSaleSummary } from "@/lib/types";
 
 export function useClientRecentSales(clientName: string, limit: number, enabled: boolean) {
@@ -16,5 +16,7 @@ export function useClientRecentSales(clientName: string, limit: number, enabled:
     },
     enabled: enabled && clientName.trim().length > 0,
     staleTime: 30_000,
+    // Keep the current list on screen while a different limit loads
+    placeholderData: keepPreviousData,
   });
 }
