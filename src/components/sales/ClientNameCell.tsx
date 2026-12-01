@@ -189,7 +189,7 @@ export function ClientNameCell({
         title="Ver ventas recientes"
         aria-label="Ver ventas recientes"
       >
-        <History size={24} />
+        <History size={18} />
       </button>
 
       <ClientSalesSummary

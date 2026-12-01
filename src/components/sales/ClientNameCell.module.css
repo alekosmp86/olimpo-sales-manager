@@ -66,12 +66,12 @@
 }
 
 .nameInput {
-  padding-right: calc(92px * var(--grid-zoom, 1)) !important;
+  padding-right: calc(46px * var(--grid-zoom, 1)) !important;
 }
 
 .highlightBtn {
   position: absolute;
-  right: calc(6px * var(--grid-zoom, 1));
+  right: calc(44px * var(--grid-zoom, 1));
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
@@ -115,15 +115,15 @@
 /* Summary button: larger, always visible and tinted so it is easy to spot and tap */
 .summaryBtn {
   position: absolute;
-  right: calc(42px * var(--grid-zoom, 1));
+  right: calc(6px * var(--grid-zoom, 1));
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(44px * var(--grid-zoom, 1));
-  height: calc(44px * var(--grid-zoom, 1));
-  border: 1.5px solid var(--color-primary);
+  width: calc(34px * var(--grid-zoom, 1));
+  height: calc(34px * var(--grid-zoom, 1));
+  border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
   background: var(--color-primary-light);
   color: var(--color-primary-dark);
@@ -133,8 +133,8 @@
 }
 
 .summaryBtn svg {
-  width: calc(24px * var(--grid-zoom, 1));
-  height: calc(24px * var(--grid-zoom, 1));
+  width: calc(18px * var(--grid-zoom, 1));
+  height: calc(18px * var(--grid-zoom, 1));
 }
 
 .summaryBtn:hover:not(:disabled),
@@ -147,11 +147,4 @@
   opacity: 0.35;
   cursor: default;
   pointer-events: none;
-}
-
-/* Touch devices have no hover: keep the paintbrush reachable */
-@media (hover: none) {
-  .highlightBtn {
-    opacity: 1;
-  }
 }

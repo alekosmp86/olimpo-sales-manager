@@ -173,7 +173,7 @@ export function useSaleColumns(
             onHighlight={(color) => onHighlight(row.original.id, color)}
           />
         ),
-        size: 270,
+        size: 260,
       }),
 
       // ── Phone ───────────────────────────────────────────────────────────────
