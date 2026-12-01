@@ -126,7 +126,7 @@ export interface ClientSaleSummaryItem {
   productName: string;
   dimensionLabel: string;
   quantity: number;
-  unitPrice: number | null;
+  unitPrice: number;
 }
 
 export interface ClientSaleSummary {
