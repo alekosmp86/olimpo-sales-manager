@@ -103,10 +103,15 @@ test.describe("Client sales summary", () => {
     const limitButton = dialog.getByRole("button", { name: /Últimas 5/ });
     await expect(dialog.getByText("Producto 19")).toBeAttached();
 
-    const scrollBody = dialog.locator("> div > div").nth(1);
+    const scrollBody = page.getByTestId("client-sales-scroll");
     await scrollBody.evaluate((element) => element.scrollTo(0, element.scrollHeight));
     await expect(dialog.getByText("Producto 19")).toBeInViewport();
     await expect(limitButton).toBeInViewport();
+
+    // The toolbar must stay put and nothing may scroll behind or above it
+    const toolbarBox = await limitButton.boundingBox();
+    const scrollBox = await scrollBody.boundingBox();
+    expect(scrollBox!.y).toBeGreaterThanOrEqual(toolbarBox!.y + toolbarBox!.height);
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(667);
   });
 });
