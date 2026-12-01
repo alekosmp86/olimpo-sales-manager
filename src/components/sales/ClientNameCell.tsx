@@ -4,9 +4,10 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useDebounce } from "@/hooks/useDebounce";
 import type { Sale } from "@/lib/types";
-import { Paintbrush } from "lucide-react";
+import { Paintbrush, History } from "lucide-react";
 import { HighlightColor } from "@/lib/constants/colors";
 import { ColorPicker } from "./ColorPicker";
+import { ClientSalesSummary } from "./ClientSalesSummary";
 import styles from "./ClientNameCell.module.css";
 import cellStyles from "./SalesTable.module.css";
 
@@ -59,6 +60,7 @@ export function ClientNameCell({
   const [focused, setFocused] = useState(false);
   const [showUpward, setShowUpward] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
+  const [showSummary, setShowSummary] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
 
@@ -172,6 +174,28 @@ export function ClientNameCell({
         onFocus={handleFocus}
         onBlur={handleBlur}
         aria-label="Nombre del cliente"
+      />
+
+      <button
+        type="button"
+        className={styles.summaryBtn}
+        onClick={(event) => {
+          event.stopPropagation();
+          event.preventDefault();
+          setOpen(false);
+          setShowSummary(true);
+        }}
+        disabled={!value.trim()}
+        title="Ver ventas recientes"
+        aria-label="Ver ventas recientes"
+      >
+        <History size={14} />
+      </button>
+
+      <ClientSalesSummary
+        isOpen={showSummary}
+        onClose={() => setShowSummary(false)}
+        clientName={initialValue}
       />
 
       <button

@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
+import type { ClientSaleSummary } from "@/lib/types";
 
 export interface ClientSuggestion {
   clientName: string;
@@ -47,3 +48,39 @@ export async function getClientSuggestions(query: string): Promise<ClientSuggest
   return results;
 }
 
+
+/**
+ * Returns the most recent sales of a client, newest first.
+ * The client is matched by exact (case-insensitive, trimmed) name — unlike the
+ * autocomplete, which uses a substring match.
+ */
+export async function getClientRecentSales(
+  clientName: string,
+  limit: number
+): Promise<ClientSaleSummary[]> {
+  const trimmedName = clientName.trim();
+  if (!trimmedName) {
+    return [];
+  }
+
+  const sales = await prisma.sale.findMany({
+    where: { clientName: { equals: trimmedName, mode: "insensitive" } },
+    include: { items: { include: { product: { include: { dimension: true } } } } },
+    orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+    take: limit,
+  });
+
+  return sales.map((sale) => {
+    const items = sale.items.map((item) => ({
+      productName: item.product.name,
+      dimensionLabel: item.product.dimension.label,
+      quantity: item.quantity,
+      unitPrice: item.unitPrice,
+    }));
+    const totalAmount = items.reduce(
+      (sum, item) => sum + item.quantity * (item.unitPrice ?? 0),
+      0
+    );
+    return { id: sale.id, date: sale.date.toISOString(), items, totalAmount };
+  });
+}
