@@ -81,4 +81,32 @@ test.describe("Client sales summary", () => {
     expect(box!.width).toBe(375);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   });
+
+  test("keeps the toolbar visible and scrolls inside the sheet with a long list", async ({ page }) => {
+    const manySales = Array.from({ length: 20 }, (_, index) => ({
+      id: `sale-${index}`,
+      date: "2026-06-23T00:00:00.000Z",
+      items: [{ productName: `Producto ${index}`, dimensionLabel: "2.5mg", quantity: 1, unitPrice: 100 }],
+      totalAmount: 100,
+    }));
+    await page.unroute("**/api/clients/sales**");
+    await page.route("**/api/clients/sales**", async (route) => {
+      await route.fulfill({ json: manySales });
+    });
+
+    await page.setViewportSize({ width: 375, height: 667 });
+    const clientInput = page.locator(`input[value="${testClientName}"]`);
+    await expect(clientInput).toBeVisible();
+    await clientInput.locator("xpath=..").getByLabel("Ver ventas recientes").click();
+
+    const dialog = page.getByRole("dialog");
+    const limitButton = dialog.getByRole("button", { name: /Últimas 5/ });
+    await expect(dialog.getByText("Producto 19")).toBeAttached();
+
+    const scrollBody = dialog.locator("> div > div").nth(1);
+    await scrollBody.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+    await expect(dialog.getByText("Producto 19")).toBeInViewport();
+    await expect(limitButton).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(667);
+  });
 });
