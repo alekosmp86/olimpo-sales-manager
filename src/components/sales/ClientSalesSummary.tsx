@@ -28,7 +28,7 @@ export function ClientSalesSummary({ isOpen, onClose, clientName }: ClientSalesS
   const { data: sales = [], isLoading, isError } = useClientRecentSales(clientName, limit, isOpen);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={clientName.trim()} size="md" sheet>
+    <Modal isOpen={isOpen} onClose={onClose} title={clientName.trim()} size="md" sheet bodyClassName={styles.modalBody}>
       <div className={styles.toolbar}>
         <span className={styles.toolbarLabel}>Ventas recientes</span>
         <div className={styles.limitSelect}>
@@ -40,6 +40,7 @@ export function ClientSalesSummary({ isOpen, onClose, clientName }: ClientSalesS
         </div>
       </div>
 
+      <div className={styles.scrollArea} data-testid="client-sales-scroll">
       {isLoading && <p className={styles.message}>Cargando...</p>}
       {isError && <p className={styles.message}>No se pudo cargar el resumen.</p>}
       {!isLoading && !isError && sales.length === 0 && (
@@ -67,6 +68,7 @@ export function ClientSalesSummary({ isOpen, onClose, clientName }: ClientSalesS
           </li>
         ))}
       </ul>
+      </div>
     </Modal>
   );
 }
