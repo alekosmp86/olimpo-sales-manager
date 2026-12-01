@@ -119,3 +119,19 @@ export interface ImportClassificationResult {
 export interface ApiError {
   error: string;
 }
+
+// ─── Client sales summary ─────────────────────────────────────────────────────
+
+export interface ClientSaleSummaryItem {
+  productName: string;
+  dimensionLabel: string;
+  quantity: number;
+  unitPrice: number | null;
+}
+
+export interface ClientSaleSummary {
+  id: string;
+  date: string;
+  items: ClientSaleSummaryItem[];
+  totalAmount: number;
+}

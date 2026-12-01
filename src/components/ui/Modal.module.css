@@ -104,3 +104,25 @@
     padding: var(--space-3) var(--space-4);
   }
 }
+
+/* Bottom-sheet presentation on small screens (opt-in via the `sheet` prop) */
+@media (max-width: 640px) {
+  .sheetBackdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .sheetModal {
+    max-width: none;
+    max-height: 85dvh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: slideUp var(--transition-base);
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

@@ -13,6 +13,8 @@ interface ModalProps {
   footer?: ReactNode;
   size?: "sm" | "md" | "lg" | "xl";
   bodyClassName?: string;
+  /** On small screens, render as a bottom sheet instead of a centred dialog. */
+  sheet?: boolean;
 }
 
 const emptySubscribe = () => () => {};
@@ -25,6 +27,7 @@ export function Modal({
   footer,
   size = "md",
   bodyClassName,
+  sheet = false,
 }: ModalProps) {
   const backdropRef = useRef<HTMLDialogElement>(null);
   const onCloseRef = useRef(onClose);
@@ -69,12 +72,12 @@ export function Modal({
 
   return createPortal(
     <dialog
-      className={styles.backdrop}
+      className={cn(styles.backdrop, sheet && styles.sheetBackdrop)}
       ref={backdropRef}
       aria-label={title}
       open
     >
-      <div className={cn(styles.modal, styles[size])}>
+      <div className={cn(styles.modal, styles[size], sheet && styles.sheetModal)}>
         <div className={styles.header}>
           <h2 className={styles.title}>{title}</h2>
           <button
